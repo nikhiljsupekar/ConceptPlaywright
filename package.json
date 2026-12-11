@@ -10,6 +10,8 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
+    "test:slow": "playwright test --project=chromium --headed -c playwright.slowmo.config.ts",
+    "test:slow:debug": "playwright test --project=chromium --debug -c playwright.slowmo.config.ts",
     "test:chromium": "playwright test --project=chromium",
     "report": "playwright show-report",
     "codegen": "playwright codegen"
