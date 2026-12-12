@@ -1,5 +1,13 @@
 {
-        "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
-"editor.inlineSuggest.enabled": false,
-"editor.codeActionWidget.includeNearbyQuickFixes": true
+    "editor.quickSuggestions": { "other": true, "comments": true, "strings": true },
+    "editor.quickSuggestionsDelay": 10,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.tabCompletion": "on",
+    "editor.parameterHints.enabled": true,
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    "editor.inlineSuggest.enabled": true,
+    "typescript.suggest.enabled": true,
+    "typescript.suggest.autoImports": true,
+    "javascript.suggest.enabled": true
 }

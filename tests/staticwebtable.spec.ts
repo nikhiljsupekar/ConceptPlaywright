@@ -25,6 +25,7 @@ await spotlight(dataRows);
 
 });
 
+
 test('read a specific cell (row 3, column 1)', async ({ page }) => {
 
     const cell = page.locator('table[name="BookTable"] tr').nth(3).locator('td').nth(0);
