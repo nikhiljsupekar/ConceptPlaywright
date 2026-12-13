@@ -10,6 +10,26 @@ export async function OpenSite(page: Page) {
 }
 
 /**
+ * Headed-run aid (HIGHLIGHT=1 only): the page title is not part of the DOM
+ * body, so show it in a highlighted banner at the top of the page.
+ */
+export async function spotlightTitle(page: Page, ms = 2500) {
+    if (process.env.HIGHLIGHT !== '1') return;
+    await page.evaluate(() => {
+        const b = document.createElement('div');
+        b.id = 'pw-title-spotlight';
+        b.textContent = `Page title: "${document.title}"`;
+        b.style.cssText =
+            'position:fixed;top:0;left:0;right:0;z-index:2147483647;padding:14px;' +
+            'font:bold 22px sans-serif;text-align:center;color:#000;' +
+            'outline:4px solid #ff2d2d;outline-offset:-4px;background:rgba(255,235,59,0.9);';
+        document.body.appendChild(b);
+    });
+    await page.waitForTimeout(ms);
+    await page.evaluate(() => document.getElementById('pw-title-spotlight')?.remove());
+}
+
+/**
  * Headed-run aid (HIGHLIGHT=1 only): scrolls to the element(s), outlines them
  * and pauses so assertions can be seen. No-op otherwise, so CI stays fast.
  */
