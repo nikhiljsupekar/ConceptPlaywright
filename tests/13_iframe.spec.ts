@@ -1,3 +1,21 @@
+/**
+ * 13 | iFrame
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   An iframe is a web page embedded inside another page. Normal locators cannot see inside it, so Playwright uses frameLocator. This file uses the Rahul Shetty practice page.
+ *
+ * WHAT THE TESTS DO
+ *   - The <iframe> element exists with the expected name and src.
+ *   - frameLocator: read the headings inside the iframe.
+ *   - Navigation links (Home, Courses, All Access Plan, Mentorship) exist inside the iframe.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   page.frameLocator, toBeAttached, toHaveAttribute
+ *
+ * RUN IT
+ *   npx playwright test tests/13_iframe.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {spotlight} from './helpers';
 

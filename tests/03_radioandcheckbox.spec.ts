@@ -1,3 +1,22 @@
+/**
+ * 03 | Radio Buttons and Checkboxes
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The Gender radio buttons and the Days checkboxes of the Form. Radios allow one choice in a group; checkboxes allow any number.
+ *
+ * WHAT THE TESTS DO
+ *   - Nothing is selected by default; select Male, then Female (Male un-selects).
+ *   - Seven day checkboxes, all unchecked at the start.
+ *   - Check/uncheck one day, select all days with a loop, select only weekend days.
+ *   - Pick checkboxes by position (nth).
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   check, uncheck, toBeChecked, locator.all(), nth(), test.describe
+ *
+ * RUN IT
+ *   npx playwright test tests/03_radioandcheckbox.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

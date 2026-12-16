@@ -1,3 +1,21 @@
+/**
+ * 01 | Page Overview
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   A "smoke test" of the whole practice page. Before testing individual widgets, it proves the site loads correctly and that every widget section is on the page.
+ *
+ * WHAT THE TESTS DO
+ *   - Page title, URL, main heading and the tagline are correct.
+ *   - Every widget section (tables, alerts, slider, SVG, form ...) is visible.
+ *   - Top navigation: Home and PlaywrightPractice links exist, and clicking PlaywrightPractice opens that page.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   toHaveTitle, toHaveURL, getByRole, toBeVisible
+ *
+ * RUN IT
+ *   npx playwright test tests/01_Page_Overview.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

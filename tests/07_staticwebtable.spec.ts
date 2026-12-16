@@ -1,3 +1,22 @@
+/**
+ * 07 | Static Web Table
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The BookName / Author / Subject / Price table whose content never changes. Practice for reading rows, columns and cells.
+ *
+ * WHAT THE TESTS DO
+ *   - Structure: 4 columns and 6 data rows.
+ *   - Read one cell (row 3, column 1) and the whole table column by column.
+ *   - Find all books written by a given author.
+ *   - Total price of all books, and the most / least expensive book.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   locator chaining, allInnerTexts, loops, simple calculations on table data
+ *
+ * RUN IT
+ *   npx playwright test tests/07_staticwebtable.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite, spotlight} from './helpers';
 

@@ -1,3 +1,21 @@
+/**
+ * 04 | Dropdowns (Select)
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The Country dropdown (pick one) and the Colors list (pick many) from the Form section.
+ *
+ * WHAT THE TESTS DO
+ *   - Country has the 10 expected options.
+ *   - selectOption by value, by label and by index.
+ *   - Colors: select two colors, replace the selection, then clear it.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   selectOption (value / label / index), multi-select, toHaveValues
+ *
+ * RUN IT
+ *   npx playwright test tests/04_dropdown.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

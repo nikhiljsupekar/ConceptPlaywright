@@ -1,3 +1,20 @@
+/**
+ * 08 | Dynamic Web Table
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   A table whose values and even column order change on every load (a task-manager style table). The test must find data by its header text, not by fixed position.
+ *
+ * WHAT THE TESTS DO
+ *   - Verify the table has 1 header row and 4 data rows.
+ *   - Find the CPU column from the header, then read the CPU load of the Chrome row.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   finding a column by header text, row loop, spotlight highlight
+ *
+ * RUN IT
+ *   npx playwright test tests/08_dynamicwebtable.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite, spotlight} from './helpers';
 

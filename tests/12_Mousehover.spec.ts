@@ -1,3 +1,21 @@
+/**
+ * 12 | Mouse Hover and Double Click
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   Mouse actions beyond a normal click: a "Point Me" menu that opens only on hover, and a Copy Text button that needs a double click.
+ *
+ * WHAT THE TESTS DO
+ *   - The Mobiles and Laptops links are hidden; hovering over Point Me makes them visible.
+ *   - Hover, then click the Laptops link.
+ *   - Double click Copy Text and "Hello World!" is copied from the first field to the second.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   hover, click, dblclick
+ *
+ * RUN IT
+ *   npx playwright test tests/12_Mousehover.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite} from './helpers';
 

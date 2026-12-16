@@ -1,3 +1,22 @@
+/**
+ * 05 | Date Pickers
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   Three calendar widgets: two single date pickers with different formats (mm/dd/yyyy and dd/mm/yyyy) and one date range picker.
+ *
+ * WHAT THE TESTS DO
+ *   - Open the popup calendar and click a date (e.g. the 15th of this month).
+ *   - Click the calendar's Next button to go to next month, and type a date directly into the input.
+ *   - Date picker 2: choose month, year and day from dropdowns.
+ *   - Date range: fill a start and an end date, click Submit and read "You selected a range of 14 days."
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   calendar popups, getByTitle, selectOption on month/year, fill on a date input, date formats
+ *
+ * RUN IT
+ *   npx playwright test tests/05_datepicker.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

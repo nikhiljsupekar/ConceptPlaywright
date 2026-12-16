@@ -1,3 +1,22 @@
+/**
+ * 02 | Form: Text Fields
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   Typing into the Name, Email and Phone inputs of the Form section and checking the input rules (placeholders, max length).
+ *
+ * WHAT THE TESTS DO
+ *   - fill() name, email and phone, then read the values back.
+ *   - Each field has the expected placeholder and maxlength attribute.
+ *   - Typing more than maxlength is cut off by the browser.
+ *   - Clear the fields and enter new values.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   fill, clear, inputValue, toHaveValue, toHaveAttribute
+ *
+ * RUN IT
+ *   npx playwright test tests/02_form_text_fields.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

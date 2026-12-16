@@ -1,3 +1,21 @@
+/**
+ * 11 | New Tab and Popup Window
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The New Tab and Popup Windows buttons open a second page. The test catches the new page the moment it opens and works with it.
+ *
+ * WHAT THE TESTS DO
+ *   - New Tab button opens a second tab with the expected URL.
+ *   - Work in the new tab (check its title), close it and return to the original page.
+ *   - Popup Windows button opens a popup (selenium.dev).
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   context.waitForEvent("page"), page.waitForEvent("popup"), Promise.all, bringToFront
+ *
+ * RUN IT
+ *   npx playwright test tests/11_newtabandpopupwindow.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL,spotlightTitle} from './helpers';
 

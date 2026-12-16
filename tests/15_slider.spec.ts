@@ -1,3 +1,22 @@
+/**
+ * 15 | Slider (Price Range)
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   A jQuery UI range slider with a Min and a Max handle ($75 - $300). It can be moved with the keyboard or by dragging with the mouse.
+ *
+ * WHAT THE TESTS DO
+ *   - Initial range is $75 - $300 with two handles; the value field is read-only.
+ *   - Focus the Min handle and press ArrowRight 10 times ($85 - $300).
+ *   - Focus the Max handle and press ArrowLeft 10 times ($75 - $290).
+ *   - Drag the Min handle with the mouse.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   focus + keyboard.press, mouse drag, toHaveValue, not.toBeEditable
+ *
+ * RUN IT
+ *   npx playwright test tests/15_slider.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL,spotlight} from './helpers';
 

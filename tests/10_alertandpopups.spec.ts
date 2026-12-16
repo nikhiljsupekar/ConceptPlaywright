@@ -1,3 +1,21 @@
+/**
+ * 10 | Alerts (JavaScript Dialogs)
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The Simple Alert, Confirmation Alert and Prompt Alert buttons. Browser dialogs are not part of the page, so Playwright handles them with a "dialog" event listener.
+ *
+ * WHAT THE TESTS DO
+ *   - Simple alert: read the message and accept.
+ *   - Confirmation alert: read the message and accept, then another run that dismisses.
+ *   - Prompt alert: read the message and default text, accept with the name "Shilpa" and check the greeting on the page.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   page.once("dialog"), dialog.message / accept / dismiss
+ *
+ * RUN IT
+ *   npx playwright test tests/10_alertandpopups.spec.ts --headed
+ */
+
 import {test, expect} from '@playwright/test';
 import {OpenSite,SITE_URL} from './helpers';
 

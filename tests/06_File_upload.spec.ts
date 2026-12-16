@@ -1,3 +1,21 @@
+/**
+ * 06 | File Upload
+ * ------------------------------------------------------------------------
+ * ABOUT
+ *   The Upload Single File and Upload Multiple Files forms. Playwright attaches files straight to the hidden <input type="file">, with no file-picker dialog.
+ *
+ * WHAT THE TESTS DO
+ *   - Single file built in memory (no file on disk) and the status text shows name, size and type.
+ *   - Multiple on-disk PDFs from tests/files/ (needs those PDFs to exist).
+ *   - Multiple text files generated during the test.
+ *
+ * KEY PLAYWRIGHT CONCEPTS
+ *   setInputFiles, Buffer, fs / path, testInfo
+ *
+ * RUN IT
+ *   npx playwright test tests/06_File_upload.spec.ts --headed
+ */
+
 import { test, expect } from '@playwright/test';
 import { OpenSite } from './helpers';
 import * as fs from 'fs';
