@@ -57,12 +57,9 @@ test.beforeEach(async ({ page }) => {
         const name =page.locator('#name');
         await name.fill('John Doe');
         await expect(name).toHaveValue('John Doe');
-        await page.waitForTimeout(2000);
         await name.clear();
         await expect(name).toBeEmpty();
-        await page.waitForTimeout(2000);
         await name.fill('Jane Smith');
         await expect(name).toHaveValue('Jane Smith');
-        await page.waitForTimeout(3000);
     })
         

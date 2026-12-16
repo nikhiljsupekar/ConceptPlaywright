@@ -1,1 +1,103 @@
 # ConceptPlaywright
+
+Hands-on Playwright (TypeScript) practice. Each file in `tests/` covers one widget of a public practice website, from the simplest (text boxes) to the trickiest (iframes, drag and drop, new tabs).
+
+- Practice site: <https://testautomationpractice.blogspot.com/>
+- `13_iframe.spec.ts` also uses <https://rahulshettyacademy.com/AutomationPractice/>
+
+Every spec file starts with a comment block that explains **what the page section is**, **what each test does**, **which Playwright features it practises** and **the command to run it**. Read that block first, then the code.
+
+## Setup (one time)
+
+You need [Node.js](https://nodejs.org/) (current LTS, 20 or newer) and Git.
+
+```bash
+git clone https://github.com/nikhiljsupekar/ConceptPlaywright.git
+cd ConceptPlaywright
+npm install
+npx playwright install chromium
+```
+
+## Run the tests
+
+| What you want | Command |
+|---|---|
+| All tests, no browser window | `npx playwright test --project=chromium` |
+| All tests with the browser visible | `npm run test:headed` |
+| One file | `npx playwright test tests/13_iframe.spec.ts --project=chromium` |
+| One file, browser visible | `npx playwright test tests/13_iframe.spec.ts --project=chromium --headed` |
+| One test by name | `npx playwright test -g "drag the box" --project=chromium` |
+| Playwright UI mode (pick and watch tests) | `npm run test:ui` |
+| Step through with the inspector | `npm run test:debug` |
+| Open the last HTML report | `npm run report` |
+| Record your own test | `npm run codegen` |
+
+### Watch a test run (slow motion + highlight)
+
+Good for learning, because you can see what Playwright clicks and types.
+
+- `HIGHLIGHT=1` outlines the element being used in red/yellow. Helper code: `tests/highlight.ts` and `spotlight()` in `tests/helpers.ts`.
+- `SLOWMO=800` waits 800 ms between every action.
+
+PowerShell (Windows):
+
+```powershell
+$env:HIGHLIGHT='1'; $env:SLOWMO='800'
+npx playwright test tests/15_slider.spec.ts --project=chromium --headed --workers=1
+```
+
+macOS / Linux / Git Bash:
+
+```bash
+HIGHLIGHT=1 SLOWMO=800 npx playwright test tests/15_slider.spec.ts --project=chromium --headed --workers=1
+```
+
+Or use the ready-made script, which also adds a speed slider to the page that you can drag while the test runs:
+
+```bash
+npm run test:slow -- tests/15_slider.spec.ts
+```
+
+Without `HIGHLIGHT` and `SLOWMO` the tests run at full speed, so they are safe to run in CI.
+
+## The tests, in learning order
+
+| # | File | What it practises |
+|---|---|---|
+| 01 | `01_Page_Overview` | Title, URL, headings and links of the page |
+| 02 | `02_form_text_fields` | `fill`, `clear`, placeholders and max length |
+| 03 | `03_radioandcheckbox` | Radio buttons and checkboxes, loops, `nth()` |
+| 04 | `04_dropdown` | `selectOption` by value, label and index; multi-select |
+| 05 | `05_datepicker` | Calendar popups, date formats, date range |
+| 06 | `06_File_upload` | `setInputFiles` with in-memory and on-disk files |
+| 07 | `07_staticwebtable` | Reading rows, columns and cells of a fixed table |
+| 08 | `08_dynamicwebtable` | Finding a column by its header when the data changes |
+| 09 | `09_paginationwebtable` | Walking through pages and collecting data |
+| 10 | `10_alertandpopups` | Alert, confirm and prompt dialogs |
+| 11 | `11_newtabandpopupwindow` | New tabs and popup windows |
+| 12 | `12_Mousehover` | `hover` and `dblclick` |
+| 13 | `13_iframe` | `frameLocator` for content inside an iframe |
+| 14 | `14_draganddrop` | `dragTo` and manual mouse drag |
+| 15 | `15_slider` | Keyboard and mouse control of a range slider |
+| 16 | `16_svgelements` | Reading SVG shapes and their attributes |
+| 17 | `17_scrollingdropdown` | A custom dropdown with 100 scrolling items |
+| 18 | `18_labelsandlinks` | Labels, links and broken links (`href` checks) |
+| 19 | `19_formandfooterlinks` | The whole form together, plus footer links |
+
+## Project layout
+
+```
+tests/
+  01_..19_*.spec.ts    the tests (one widget per file)
+  helpers.ts           OpenSite(), spotlight(), spotlightTitle()
+  highlight.ts         on-page highlight and speed slider (HIGHLIGHT=1)
+  files/               PDFs used by the upload test (06)
+playwright.config.ts          normal settings
+playwright.slowmo.config.ts   settings for watchable runs
+```
+
+## Tips
+
+- The practice sites are public and can change. If a test fails after a site change, open the report (`npm run report`) and look at the screenshot and video of the failure.
+- Prefer Playwright's built-in waiting (`expect(...).toBeVisible()` and similar) over fixed pauses such as `waitForTimeout`. The tests in this repo use no fixed waits.
+- Do not leave `test.only` in a file you commit; it silently skips every other test.
