@@ -1,11 +1,42 @@
+/**
+ * SHADOW DOM - Shadow Document Object Model
+ *
+ * What is it?
+ *   Shadow DOM lets a developer encapsulate HTML, CSS and JS inside a component.
+ *   It creates a separate DOM tree inside the page, keeping the component's
+ *   internal structure away from the main DOM.
+ *   In simple words: Shadow DOM is like a private section inside a webpage.
+ *
+ * How it looks on our practice page:
+ *
+ *   #shadow_host                    <- normal DIV on the page (the "host")
+ *    └── #shadow-root (open)        <- private tree, hidden from document.querySelector
+ *         ├── "Mobiles" text
+ *         ├── #nested_shadow_host   <- a second host inside the first
+ *         │    └── #shadow-root (open)
+ *         │         └── "Laptops"
+ *         ├── Blog link
+ *         └── text input, checkbox, file input
+ *
+ * Key lessons from these tests:
+ *   1. Playwright locators pierce OPEN shadow roots automatically, at any depth.
+ *      No extra code is needed (Selenium needs extra steps).
+ *   2. scrollIntoViewIfNeeded() scrolls to an element only when it is off-screen,
+ *      so we can watch the test in headed mode.
+ *   3. page.evaluate() runs plain JavaScript inside the browser. We use it to
+ *      inspect the REAL DOM and prove that:
+ *        - the host has 0 normal children (content lives in the shadow root)
+ *        - mode is 'open' (a 'closed' root cannot be reached from outside)
+ *        - document.querySelector cannot see inside the shadow root,
+ *          but shadowRoot.querySelector can - that is the shadow boundary
+ *   4. Nested shadow roots follow the same rule: each boundary hides what is
+ *      inside it from the levels above.
+ *
+ * Run it visibly (red/yellow highlight + slow motion):
+ *   $env:HIGHLIGHT='1'; $env:SLOWMO='800'
+ *   npx playwright test tests/20_shadowdom.spec.ts --project=chromium --headed --workers=1
+ */
 
-
-// Shadow DOM- Shadow Document Obeject Model
-//allows dev to encapsulated HTML,CSS and JS inside a component
-//It created a seperate DOM tree inside a web page, keeping the components interal 
-//structr from Main DOM
-// simple words- Shadow DOM is like a private section inside a webpage
-    
 import {test, expect} from '@playwright/test';
 import {OpenSite, spotlight} from './helpers';
 
