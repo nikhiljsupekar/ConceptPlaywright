@@ -83,6 +83,9 @@ Without `HIGHLIGHT` and `SLOWMO` the tests run at full speed, so they are safe t
 | 17 | `17_scrollingdropdown` | A custom dropdown with 100 scrolling items |
 | 18 | `18_labelsandlinks` | Labels, links and broken links (`href` checks) |
 | 19 | `19_formandfooterlinks` | The whole form together, plus footer links |
+| 20 | `20_shadowdom` | Elements inside open and nested Shadow DOM |
+| 21 | `21_SimpleApi` | GET, POST, PATCH and DELETE requests |
+| 22 | `22_objectFreeze` | `Object.freeze`, shallow and deep freeze and copy, `as const` |
 
 ## MiscConcept: advanced topics
 
@@ -117,7 +120,7 @@ npx playwright test tests/MiscConcept --project=chromium
 
 ```
 tests/BasicConcept/
-  01_..21_*.spec.ts    the tests (one widget per file)
+  01_..22_*.spec.ts    the tests (one widget per file)
   helpers.ts           OpenSite(), spotlight(), spotlightTitle()
   highlight.ts         on-page highlight and speed slider (HIGHLIGHT=1)
   files/               PDFs used by the upload test (06)
