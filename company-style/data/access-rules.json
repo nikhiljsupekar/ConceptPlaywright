@@ -1,0 +1,6 @@
+[
+  { "role": "employee", "action": "approve a leave", "expected": 403 },
+  { "role": "admin", "action": "approve a leave", "expected": 403 },
+  { "role": "manager", "action": "apply for leave", "expected": 403 },
+  { "role": "admin", "action": "apply for leave", "expected": 403 }
+]

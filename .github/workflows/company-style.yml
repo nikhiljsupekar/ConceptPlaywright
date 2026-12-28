@@ -1,0 +1,76 @@
+name: company-style tests
+
+on:
+  pull_request:
+    paths: ['company-style/**', 'package*.json', '.github/workflows/company-style.yml']
+  push:
+    branches: [main]
+    paths: ['company-style/**', 'package*.json', '.github/workflows/company-style.yml']
+  schedule:
+    - cron: '30 20 * * *' # every night, 02:00 IST
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [dev, qa]
+        default: qa
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      TEST_ENV: ${{ inputs.environment || 'qa' }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      MANAGER_PASSWORD: ${{ secrets.MANAGER_PASSWORD }}
+      EMPLOYEE_PASSWORD: ${{ secrets.EMPLOYEE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run tests (smoke only on pull requests)
+        run: >
+          npx playwright test -c company-style
+          --shard=${{ matrix.shard }}/2
+          ${{ github.event_name == 'pull_request' && '--grep @smoke' || '' }}
+          --pass-with-no-tests
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.shard }}
+          path: company-style/blob-report
+          retention-days: 3
+
+  report:
+    if: ${{ !cancelled() }}
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html-report
+          path: playwright-report
+          retention-days: 14
