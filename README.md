@@ -86,6 +86,13 @@ Without `HIGHLIGHT` and `SLOWMO` the tests run at full speed, so they are safe t
 | 20 | `20_shadowdom` | Elements inside open and nested Shadow DOM |
 | 21 | `21_SimpleApi` | GET, POST, PATCH and DELETE requests |
 | 22 | `22_objectFreeze` | `Object.freeze`, shallow and deep freeze and copy, `as const` |
+| 23 | `23_enum` | String and number enums, `as const` alternative |
+| 24 | `24_typeAndInterface` | `type`, `interface`, `extends`, optional fields |
+| 25 | `25_unionTypes` | Union types and narrowing |
+| 26 | `26_generics` | Generic functions and an API helper |
+| 27 | `27_utilityTypes` | `Partial`, `Pick`, `Omit`, `Record` |
+
+Specs 22 to 27 teach TypeScript. Playwright does not check types while running, so check them with `npx tsc --noEmit`.
 
 ## MiscConcept: advanced topics
 
@@ -120,7 +127,7 @@ npx playwright test tests/MiscConcept --project=chromium
 
 ```
 tests/BasicConcept/
-  01_..22_*.spec.ts    the tests (one widget per file)
+  01_..27_*.spec.ts    the tests (one widget per file)
   helpers.ts           OpenSite(), spotlight(), spotlightTitle()
   highlight.ts         on-page highlight and speed slider (HIGHLIGHT=1)
   files/               PDFs used by the upload test (06)
