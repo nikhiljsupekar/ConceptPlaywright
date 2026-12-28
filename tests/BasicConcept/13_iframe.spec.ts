@@ -13,7 +13,7 @@
  *   page.frameLocator, toBeAttached, toHaveAttribute
  *
  * RUN IT
- *   npx playwright test tests/13_iframe.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/13_iframe.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

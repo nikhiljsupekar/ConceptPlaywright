@@ -1,6 +1,6 @@
 # ConceptPlaywright
 
-Hands-on Playwright (TypeScript) practice. Each file in `tests/` covers one widget of a public practice website, from the simplest (text boxes) to the trickiest (iframes, drag and drop, new tabs).
+Hands-on Playwright (TypeScript) practice. Each file in `tests/BasicConcept/` covers one widget of a public practice website, from the simplest (text boxes) to the trickiest (iframes, drag and drop, new tabs).
 
 - Practice site: <https://testautomationpractice.blogspot.com/>
 - `13_iframe.spec.ts` also uses <https://rahulshettyacademy.com/AutomationPractice/>
@@ -24,8 +24,8 @@ npx playwright install chromium
 |---|---|
 | All tests, no browser window | `npx playwright test --project=chromium` |
 | All tests with the browser visible | `npm run test:headed` |
-| One file | `npx playwright test tests/13_iframe.spec.ts --project=chromium` |
-| One file, browser visible | `npx playwright test tests/13_iframe.spec.ts --project=chromium --headed` |
+| One file | `npx playwright test tests/BasicConcept/13_iframe.spec.ts --project=chromium` |
+| One file, browser visible | `npx playwright test tests/BasicConcept/13_iframe.spec.ts --project=chromium --headed` |
 | One test by name | `npx playwright test -g "drag the box" --project=chromium` |
 | Playwright UI mode (pick and watch tests) | `npm run test:ui` |
 | Step through with the inspector | `npm run test:debug` |
@@ -36,26 +36,26 @@ npx playwright install chromium
 
 Good for learning, because you can see what Playwright clicks and types.
 
-- `HIGHLIGHT=1` outlines the element being used in red/yellow. Helper code: `tests/highlight.ts` and `spotlight()` in `tests/helpers.ts`.
+- `HIGHLIGHT=1` outlines the element being used in red/yellow. Helper code: `tests/BasicConcept/highlight.ts` and `spotlight()` in `tests/BasicConcept/helpers.ts`.
 - `SLOWMO=800` waits 800 ms between every action.
 
 PowerShell (Windows):
 
 ```powershell
 $env:HIGHLIGHT='1'; $env:SLOWMO='800'
-npx playwright test tests/15_slider.spec.ts --project=chromium --headed --workers=1
+npx playwright test tests/BasicConcept/15_slider.spec.ts --project=chromium --headed --workers=1
 ```
 
 macOS / Linux / Git Bash:
 
 ```bash
-HIGHLIGHT=1 SLOWMO=800 npx playwright test tests/15_slider.spec.ts --project=chromium --headed --workers=1
+HIGHLIGHT=1 SLOWMO=800 npx playwright test tests/BasicConcept/15_slider.spec.ts --project=chromium --headed --workers=1
 ```
 
 Or use the ready-made script, which also adds a speed slider to the page that you can drag while the test runs:
 
 ```bash
-npm run test:slow -- tests/15_slider.spec.ts
+npm run test:slow -- tests/BasicConcept/15_slider.spec.ts
 ```
 
 Without `HIGHLIGHT` and `SLOWMO` the tests run at full speed, so they are safe to run in CI.
@@ -114,8 +114,8 @@ npx playwright test tests/MiscConcept --project=chromium
 ## Project layout
 
 ```
-tests/
-  01_..19_*.spec.ts    the tests (one widget per file)
+tests/BasicConcept/
+  01_..21_*.spec.ts    the tests (one widget per file)
   helpers.ts           OpenSite(), spotlight(), spotlightTitle()
   highlight.ts         on-page highlight and speed slider (HIGHLIGHT=1)
   files/               PDFs used by the upload test (06)

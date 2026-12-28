@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 import base from './playwright.config';
 
-// Highlights + on-page speed slider (see tests/highlight.ts). Set HIGHLIGHT=0 to disable.
+// Highlights + on-page speed slider (see tests/BasicConcept/highlight.ts). Set HIGHLIGHT=0 to disable.
 process.env.HIGHLIGHT = process.env.HIGHLIGHT ?? '1';
 
 // Watchable run: npx playwright test <file> --headed -c playwright.slowmo.config.ts

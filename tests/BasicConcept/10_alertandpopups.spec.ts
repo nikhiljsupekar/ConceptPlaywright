@@ -13,7 +13,7 @@
  *   page.once("dialog"), dialog.message / accept / dismiss
  *
  * RUN IT
- *   npx playwright test tests/10_alertandpopups.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/10_alertandpopups.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

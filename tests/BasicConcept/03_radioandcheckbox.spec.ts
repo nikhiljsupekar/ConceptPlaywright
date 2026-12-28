@@ -14,7 +14,7 @@
  *   check, uncheck, toBeChecked, locator.all(), nth(), test.describe
  *
  * RUN IT
- *   npx playwright test tests/03_radioandcheckbox.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/03_radioandcheckbox.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

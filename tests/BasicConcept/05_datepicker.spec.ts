@@ -14,7 +14,7 @@
  *   calendar popups, getByTitle, selectOption on month/year, fill on a date input, date formats
  *
  * RUN IT
- *   npx playwright test tests/05_datepicker.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/05_datepicker.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

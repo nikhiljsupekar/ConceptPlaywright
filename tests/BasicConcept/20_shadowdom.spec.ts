@@ -34,7 +34,7 @@
  *
  * Run it visibly (red/yellow highlight + slow motion):
  *   $env:HIGHLIGHT='1'; $env:SLOWMO='800'
- *   npx playwright test tests/20_shadowdom.spec.ts --project=chromium --headed --workers=1
+ *   npx playwright test tests/BasicConcept/20_shadowdom.spec.ts --project=chromium --headed --workers=1
  */
 
 import {test, expect} from '@playwright/test';

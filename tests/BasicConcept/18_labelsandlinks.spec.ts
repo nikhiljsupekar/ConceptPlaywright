@@ -13,7 +13,7 @@
  *   toHaveText with an array, toHaveAttribute("href"), evaluateAll
  *
  * RUN IT
- *   npx playwright test tests/18_labelsandlinks.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/18_labelsandlinks.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

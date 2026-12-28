@@ -14,7 +14,7 @@
  *   locator.dragTo, mouse.down / move / up, boundingBox
  *
  * RUN IT
- *   npx playwright test tests/14_draganddrop.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/14_draganddrop.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

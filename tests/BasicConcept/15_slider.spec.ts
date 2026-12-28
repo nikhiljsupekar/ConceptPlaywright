@@ -14,7 +14,7 @@
  *   focus + keyboard.press, mouse drag, toHaveValue, not.toBeEditable
  *
  * RUN IT
- *   npx playwright test tests/15_slider.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/15_slider.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

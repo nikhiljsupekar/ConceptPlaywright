@@ -13,7 +13,7 @@
  *   selectOption (value / label / index), multi-select, toHaveValues
  *
  * RUN IT
- *   npx playwright test tests/04_dropdown.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/04_dropdown.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

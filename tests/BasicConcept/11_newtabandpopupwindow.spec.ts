@@ -7,16 +7,16 @@
  * WHAT THE TESTS DO
  *   - New Tab button opens a second tab with the expected URL.
  *   - Work in the new tab (check its title), close it and return to the original page.
- *   - Popup Windows button opens a popup (selenium.dev).
+ *   - Popup Windows button opens two popups (selenium.dev and playwright.dev).
  *
  * KEY PLAYWRIGHT CONCEPTS
- *   context.waitForEvent("page"), page.waitForEvent("popup"), Promise.all, bringToFront
+ *   context.waitForEvent("page"), page.on("popup"), expect.poll, Promise.all, bringToFront
  *
  * RUN IT
- *   npx playwright test tests/11_newtabandpopupwindow.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/11_newtabandpopupwindow.spec.ts --headed
  */
 
-import {test, expect} from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import {OpenSite,SITE_URL,spotlightTitle} from './helpers';
 
 test.setTimeout(90000);
@@ -59,12 +59,16 @@ test('work in the new tab and return to the original', async ({ page, context })
 
 test('popup window', async ({ page }) => {
 
-  const [popup] = await Promise.all([
-    page.waitForEvent('popup'),
-    page.getByRole('button', { name: 'Popup Windows' }).click(),
-  ]);
+  // one click opens TWO popups, in no guaranteed order, so collect both
+  const popups: Page[] = [];
+  page.on('popup', popup => popups.push(popup));
 
-  await popup.waitForLoadState();
-  await expect(popup).toHaveURL(/selenium\.dev/);
+  await page.getByRole('button', { name: 'Popup Windows' }).click();
+  await expect.poll(() => popups.length).toBe(2);
+
+  // wait until both have loaded their address, then check them in any order
+  await expect
+    .poll(() => popups.map(popup => popup.url()).sort().join(' '))
+    .toMatch(/playwright\.dev.*selenium\.dev/);
 
 });

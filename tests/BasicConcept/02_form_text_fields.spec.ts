@@ -14,7 +14,7 @@
  *   fill, clear, inputValue, toHaveValue, toHaveAttribute
  *
  * RUN IT
- *   npx playwright test tests/02_form_text_fields.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/02_form_text_fields.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

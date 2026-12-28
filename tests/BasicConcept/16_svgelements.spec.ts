@@ -14,7 +14,7 @@
  *   locators for svg / circle / rect / polygon, toHaveAttribute
  *
  * RUN IT
- *   npx playwright test tests/16_svgelements.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/16_svgelements.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

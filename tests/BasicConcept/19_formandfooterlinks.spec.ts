@@ -14,7 +14,7 @@
  *   fill, check / uncheck, selectOption, getByRole("link"), toHaveAttribute
  *
  * RUN IT
- *   npx playwright test tests/19_formandfooterlinks.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/19_formandfooterlinks.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

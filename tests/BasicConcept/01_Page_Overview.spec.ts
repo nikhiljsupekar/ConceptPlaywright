@@ -13,7 +13,7 @@
  *   toHaveTitle, toHaveURL, getByRole, toBeVisible
  *
  * RUN IT
- *   npx playwright test tests/01_Page_Overview.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/01_Page_Overview.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

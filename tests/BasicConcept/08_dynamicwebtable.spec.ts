@@ -12,7 +12,7 @@
  *   finding a column by header text, row loop, spotlight highlight
  *
  * RUN IT
- *   npx playwright test tests/08_dynamicwebtable.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/08_dynamicwebtable.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

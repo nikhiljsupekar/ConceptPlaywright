@@ -13,7 +13,7 @@
  *   hover, click, dblclick
  *
  * RUN IT
- *   npx playwright test tests/12_Mousehover.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/12_Mousehover.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

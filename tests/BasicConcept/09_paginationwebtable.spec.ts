@@ -13,7 +13,7 @@
  *   clicking pagination links, looping over pages, collecting data into an array
  *
  * RUN IT
- *   npx playwright test tests/09_paginationwebtable.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/09_paginationwebtable.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

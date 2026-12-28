@@ -14,7 +14,7 @@
  *   scrollIntoViewIfNeeded, toBeInViewport, filter({hasText}), toBeHidden
  *
  * RUN IT
- *   npx playwright test tests/17_scrollingdropdown.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/17_scrollingdropdown.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';

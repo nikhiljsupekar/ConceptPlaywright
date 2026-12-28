@@ -14,7 +14,7 @@
  *   locator chaining, allInnerTexts, loops, simple calculations on table data
  *
  * RUN IT
- *   npx playwright test tests/07_staticwebtable.spec.ts --headed
+ *   npx playwright test tests/BasicConcept/07_staticwebtable.spec.ts --headed
  */
 
 import {test, expect} from '@playwright/test';
