@@ -84,6 +84,33 @@ Without `HIGHLIGHT` and `SLOWMO` the tests run at full speed, so they are safe t
 | 18 | `18_labelsandlinks` | Labels, links and broken links (`href` checks) |
 | 19 | `19_formandfooterlinks` | The whole form together, plus footer links |
 
+## MiscConcept: advanced topics
+
+The specs in `tests/MiscConcept/` go beyond single widgets. Each starts with a comment block, like the others.
+
+| # | File | What it practises |
+|---|---|---|
+| 01 | `01_authStorageState` | Log in once and reuse the session with `storageState` |
+| 02 | `02_visualTesting` | `toHaveScreenshot`: full page, one element, masking |
+| 03 | `03_downloadGeolocationDevices` | Downloads, fake location, phone emulation |
+| 04 | `04_roleBasedPromises` | Admin, Manager and Employee in three contexts; `Promise` methods |
+| 05 | `05_apiPromises` | `Promise` methods with API calls |
+| 06 | `06_networkMocking` | `page.route`: fake, change and block requests |
+| 07 | `07_fixturesAndPOM` | Custom fixtures and Page Object Model |
+| 08 | `08_smartAssertions` | `expect.soft`, `expect.poll`, `toPass` |
+| 09 | `09_clockControl` | `page.clock`: fake date and time |
+| 10 | `10_debugging` | `test.step`, console errors, attachments, `page.pause` |
+| 11 | `11_accessibility` | Accessibility scans with `@axe-core/playwright` |
+
+```bash
+npm install
+npx playwright test tests/MiscConcept --project=chromium
+```
+
+- `roleApp.ts` is a small practice app that Playwright serves itself; `fixtures.ts` and `pages.ts` support spec 07.
+- Specs 01, 02, 03, 05, 06 and 11 use public sites (`saucedemo.com`, `dummyjson.com`), so they need internet.
+- The screenshot baselines were made on Windows. On macOS or Linux, run spec 02 once with `--update-snapshots`.
+
 ## Project layout
 
 ```
