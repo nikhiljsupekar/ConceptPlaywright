@@ -101,6 +101,8 @@ The specs in `tests/MiscConcept/` go beyond single widgets. Each starts with a c
 | 09 | `09_clockControl` | `page.clock`: fake date and time |
 | 10 | `10_debugging` | `test.step`, console errors, attachments, `page.pause` |
 | 11 | `11_accessibility` | Accessibility scans with `@axe-core/playwright` |
+| 12 | `12_workers` | Workers, parallel and serial modes, sharding |
+| 13 | `13_sharedSetup` | Worker and test fixtures; what is shared and what is not |
 
 ```bash
 npm install
